@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: quakewatch
+  name: quakewatch
+  namespace: quakewatch
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: quakewatch  
+  template:
+    metadata:
+      labels:
+        app: quakewatch
+    spec:
+      containers:
+      - image: yelenazamansky/quakewatch:1.0.0
+        name: quakewatch
+        ports:
+        - containerPort: 5000

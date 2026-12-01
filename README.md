@@ -13,7 +13,7 @@ QuakeWatch is a Flask web dashboard that shows real-time and historical earthqua
 | Phase | Topic | Status |
 |---|---|---|
 | 1 | [Foundation - Docker](phase1-docker/) | ✅ Done |
-| 2 | [Orchestration - Kubernetes Basics & Advanced](phase2-kubernetes/) | Coming soon |
+| 2 | [Orchestration - Kubernetes Basics & Advanced](phase2-kubernetes/) | In progress |
 | 3 | [Automation - Package Management, Version Control & CI/CD](phase3-helm-cicd/) | Coming soon |
 | 4 | [Terraform & AWS](phase4-terraform-aws/) | Coming soon |
 

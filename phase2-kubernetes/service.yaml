@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: quakewatch
+  name: quakewatch
+  namespace: quakewatch
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 5000
+  selector:
+    app: quakewatch
+  type: LoadBalancer
+
