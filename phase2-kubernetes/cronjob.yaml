@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: quakewatch-healthcheck
+  namespace: quakewatch  
+spec:
+  schedule: "* * * * *"  # Every 1 minute
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: healthcheck
+            image: curlimages/curl
+            args:
+            - /bin/sh
+            - -c
+            - curl -sSf http://quakewatch/health
+          restartPolicy: OnFailure

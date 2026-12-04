@@ -20,3 +20,34 @@ spec:
         name: quakewatch
         ports:
         - containerPort: 5000
+        envFrom:
+        - configMapRef:
+            name: quakewatch-config
+        env:
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: quakewatch-secret
+              key: API_KEY
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        livenessProbe:
+          httpGet:
+            path: /ping
+            port: 5000
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 3
+        
