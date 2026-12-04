@@ -17,7 +17,7 @@ The manifest was generated with `--dry-run=client -o yaml`, which prints the YAM
 
 ```bash
 kubectl create ns quakewatch --dry-run=client -o yaml > namespace.yaml
-kubectl apply -f namespace.yaml                            # namespace/quakewatch created
+kubectl apply -f namespace.yaml                    # namespace/quakewatch created
 kubectl config set-context --current --namespace=quakewatch
 kubectl config view --minify | Select-String namespace        # namespace: quakewatch
 ```
@@ -44,7 +44,7 @@ A standalone Pod has no controller, so if it is deleted, nothing recreates it. T
 
 ### Deployment and ReplicaSet
 
-The manifest was generated with a dry-run and then edited: `strategy`, `resources` and `status` removed, `namespace: quakewatch` added.
+The dry-run printed the YAML to the screen. I wrote `deployment.yaml` in VS Code based on it, and later added probes, ConfigMap/Secret env and resources.
 
 ```bash
 kubectl create deployment quakewatch --image=yelenazamansky/quakewatch:1.0.0 --port=5000 --replicas=2 --dry-run=client -o yaml
@@ -83,6 +83,7 @@ kubectl expose deployment quakewatch --type=LoadBalancer --port=80 --target-port
 kubectl apply -f service.yaml     # configured (warning: missing last-applied-configuration, patched automatically)
 kubectl apply -f service.yaml     # unchanged
 ```
+Then edited in VS Code (`status` removed, `namespace` added) and applied again.
 
 **Access from the browser:**
 ```bash
@@ -147,13 +148,14 @@ kubectl logs pod/<healthcheck-pod>       # {"message": "Application is healthy",
 ---
 ## ConfigMap and Secret
 
+Both manifests were written in VS Code, based on the class examples. The Secret value is base64 of `CHANGE_ME`.
+
 [configmap.yaml](configmap.yaml) holds `APP_ENV=production` and `LOG_LEVEL=info`. [secret.yaml](secret.yaml) holds `API_KEY` with a placeholder value, because the repo is public.
 
 ```bash
-kubectl create configmap quakewatch-config --from-literal=APP_ENV=production --from-literal=LOG_LEVEL=info --dry-run=client -o yaml > configmap.yaml
-kubectl create secret generic quakewatch-secret --from-literal=API_KEY=CHANGE_ME --dry-run=client -o yaml > secret.yaml
-kubectl apply -f configmap.yaml
-kubectl apply -f secret.yaml
+kubectl apply -f configmap.yaml       # configmap/quakewatch-config created
+kubectl apply -f secret.yaml          # secret/quakewatch-secret created
+kubectl get configmap,secret
 ```
 
 Connected in [deployment.yaml](deployment.yaml): `envFrom` + `configMapRef` for the ConfigMap, and `env` + `secretKeyRef` for the Secret.
