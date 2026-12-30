@@ -171,3 +171,10 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+config:
+  APP_ENV: production
+  LOG_LEVEL: info
+
+secret:
+  API_KEY: CHANGE_ME
