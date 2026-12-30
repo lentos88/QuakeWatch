@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "quakewatch-chart.fullname" . }}-healthcheck
+  labels:
+    {{- include "quakewatch-chart.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.healthcheck.schedule | quote }}
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: healthcheck
+              image: {{ .Values.healthcheck.image }}
+              args:
+                - /bin/sh
+                - -c
+                - curl -sSf http://{{ include "quakewatch-chart.fullname" . }}/health
+          restartPolicy: OnFailure
