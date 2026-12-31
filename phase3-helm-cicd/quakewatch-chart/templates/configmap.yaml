@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "quakewatch-chart.fullname" . }}-config
+  labels:
+    {{- include "quakewatch-chart.labels" . | nindent 4 }}
+data:
+  APP_ENV: {{ .Values.config.APP_ENV }}
+  LOG_LEVEL: {{ .Values.config.LOG_LEVEL }}
