@@ -60,3 +60,24 @@ kubectl port-forward svc/argocd-server -n argocd 8081:443    # https://localhost
 
 - Automated sync with `prune` and `selfHeal`: the cluster is kept identical to Git.
 - A separate namespace is used, because `quakewatch-helm` already contains a release managed by Helm.
+
+
+### Change in the chart
+
+I changed `minReplicas` from 2 to 3 in `values.yaml` and bumped the chart version to `0.1.1` (also published to Docker Hub).
+
+- After the push to `feature/argocd`, nothing changed in ArgoCD, because the Application follows `main`.
+- After the merge to `main`, ArgoCD synced the new commit and a rolling update started.
+
+Before the change (2 Pods):
+
+![Before the change](images/argocd-before.png)
+
+During the sync (new ReplicaSet, the old Pods are still running):
+
+![During the sync](images/argocd-sync.png)
+
+```bash
+kubectl get hpa -n quakewatch-argocd     # MINPODS 3, REPLICAS 3
+kubectl get pods -n quakewatch-argocd    # 3 Pods Running
+```
